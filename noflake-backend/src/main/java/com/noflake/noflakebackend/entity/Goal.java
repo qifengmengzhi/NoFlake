@@ -1,10 +1,12 @@
 package com.noflake.noflakebackend.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,6 +20,8 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@Data
+@TableName("goal")
 public class Goal implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -41,6 +45,7 @@ public class Goal implements Serializable {
     /**
      * 行动计划备忘录(记录每天的具体战术)
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String planDesc;
 
     /**
@@ -51,6 +56,7 @@ public class Goal implements Serializable {
     /**
      * 奖励描述(如:买一双跑鞋)
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String rewardDesc;
 
     /**
@@ -61,10 +67,14 @@ public class Goal implements Serializable {
     /**
      * 标签(用于和习惯在视觉上分类聚合)
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String tags;
 
     /**
      * 创建时间
      */
     private LocalDateTime createTime;
+    // ⭐ 逻辑删除注解
+    @TableLogic
+    private Integer isDeleted;
 }

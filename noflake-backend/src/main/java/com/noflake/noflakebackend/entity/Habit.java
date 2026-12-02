@@ -1,10 +1,12 @@
 package com.noflake.noflakebackend.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,6 +20,8 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@Data
+@TableName("habit")
 public class Habit implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -46,6 +50,7 @@ public class Habit implements Serializable {
     /**
      * 具体描述(如:空腹喝温水)
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String description;
 
     /**
@@ -61,21 +66,25 @@ public class Habit implements Serializable {
     /**
      * 频率值：如每周一三五存"1,3,5"；每月存"1,15"
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String frequencyValue;
 
     /**
      * 建议执行开始时间
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private LocalTime timeStart;
 
     /**
      * 建议执行结束时间
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private LocalTime timeEnd;
 
     /**
      * 标签(逗号分隔,如:健康,减肥)
      */
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String tags;
 
     /**
@@ -87,4 +96,7 @@ public class Habit implements Serializable {
      * 创建时间
      */
     private LocalDateTime createTime;
+    // ⭐ 逻辑删除注解
+    @TableLogic
+    private Integer isDeleted;
 }
